@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<style>@media print{nav,.glow,button{display:none!important}body{background:#fff!important;color:#000!important}}</style>
+<div class="rise mx-auto my-12 max-w-2xl rounded-3xl border-8 border-double border-rose-600 p-12 text-center">
+<h1 class="text-4xl font-extrabold text-rose-600">Certificate of blood donation</h1>
+<p class="mt-8">Presented to</p><p class="text-3xl font-semibold break-all">{{ user.username }}</p>
+<p class="mt-6">for donating {{ user.blood_group }} blood at {{ b.camp.name }} on {{ b.camp.date|date:"d M Y" }}.</p>
+<button onclick="print()" class="btn mt-8 px-6 py-3">Print or save as PDF</button></div>
+{% endblock %}

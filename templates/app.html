@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="md:flex gap-6 p-4">
+<aside class="rounded-3xl bg-gradient-to-b from-[#3b0a2a] to-[#14102b] text-white p-5 md:w-64 md:min-h-[85vh] space-y-2">
+{% url 'dashboard' as d %}{% url 'inventory' as i %}{% url 'requests' as r %}
+<a href="{{ d }}" class="block rounded-xl px-4 py-3 hover:bg-white/10 {% if request.path == d %}bg-rose-600{% endif %}">Overview</a>
+{% if user.role == "staff" %}<a href="{{ i }}" class="block rounded-xl px-4 py-3 hover:bg-white/10 {% if request.path == i %}bg-rose-600{% endif %}">Inventory</a>{% endif %}
+{% if user.role != "donor" %}<a href="{{ r }}" class="block rounded-xl px-4 py-3 hover:bg-white/10 {% if request.path == r %}bg-rose-600{% endif %}">Requests</a>{% endif %}
+{% if user.role != "hospital" %}{% url "camps" as c %}<a href="{{ c }}" class="block rounded-xl px-4 py-3 hover:bg-white/10 {% if request.path == c %}bg-rose-600{% endif %}">Camps and donations</a>{% endif %}
+{% if user.role == "staff" %}{% url "analytics" as a %}<a href="{{ a }}" class="block rounded-xl px-4 py-3 hover:bg-white/10 {% if request.path == a %}bg-rose-600{% endif %}">Analytics</a>{% endif %}
+</aside>
+<main class="flex-1 min-w-0 py-4 space-y-6">
+<div id="alerts" role="status" class="space-y-2"></div>
+{% for m in messages %}<p class="glass rise rounded-xl p-4">{{ m }}</p>{% endfor %}
+<script>const poll=async()=>{try{const{alerts}=await(await fetch("{% url "alerts" %}")).json();document.getElementById("alerts").replaceChildren(...alerts.map(t=>{const p=document.createElement("p");p.className="rounded-xl bg-rose-600 p-4 font-semibold text-white animate-pulse";p.textContent=t;return p}))}catch{}};poll();setInterval(poll,10000)</script>
+{% block content %}{% endblock %}</main></div>
+<script>const poll=async()=>{try{const{alerts}=await(await fetch("{% url "alerts" %}")).json();document.getElementById("alerts").replaceChildren(...alerts.map(t=>{const p=document.createElement("p");p.className="rounded-xl bg-rose-600 p-4 font-semibold text-white animate-pulse";p.textContent=t;return p}))}catch{}};poll();setInterval(poll,10000)</script>
+{% endblock %}

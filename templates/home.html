@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<header class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+<div class="rise"><h1 class="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">Every unit of blood, tracked until it saves a life.</h1>
+<p class="mt-6 text-lg opacity-70">One platform connecting donors, hospitals and blood banks.</p>
+<a href="{% url 'signup' %}" class="btn mt-8 inline-block px-8 py-4">Create your account</a></div>
+<div class="grid grid-cols-4 gap-4">{% for g in "ABCDEFGH" %}<div class="float" style="animation-delay:-{{ forloop.counter }}s"><div class="glass lift grid aspect-square place-items-center rounded-2xl text-2xl font-extrabold text-rose-500" data-g="{{ forloop.counter0 }}"></div></div>{% endfor %}</div></header>
+<svg viewBox="0 0 1000 120" class="w-full h-28" aria-hidden="true"><path class="ecg" fill="none" stroke="#f43f5e" stroke-width="3" d="M0 60H300L330 20L365 105L395 45L420 60H650L680 15L715 100L740 60H1000"/></svg>
+<div class="mx-auto grid max-w-6xl gap-6 px-6 py-16 md:grid-cols-3">
+<div class="glass lift rise rounded-3xl p-8"><h2 class="text-xl font-semibold mb-2">Donors</h2><p class="opacity-70">Book donations and keep your history.</p></div>
+<div class="glass lift rise rounded-3xl p-8" style="animation-delay:.15s"><h2 class="text-xl font-semibold mb-2">Hospitals</h2><p class="opacity-70">Find compatible blood and track requests.</p></div>
+<div class="glass lift rise rounded-3xl p-8" style="animation-delay:.3s"><h2 class="text-xl font-semibold mb-2">Blood banks</h2><p class="opacity-70">Manage every bag from collection to issue.</p></div></div>
+<script>const G=['O+','A+','B+','AB+','O-','A-','B-','AB-'];document.querySelectorAll('[data-g]').forEach(e=>e.textContent=G[e.dataset.g])</script>
+{% endblock %}

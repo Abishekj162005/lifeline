@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" class="glass rise mx-auto my-14 max-w-md space-y-4 rounded-3xl p-8 shadow-2xl">
+<h1 class="text-3xl font-extrabold">{{ title }}</h1>{% csrf_token %}{{ form.as_p }}
+<button class="btn w-full py-3">{{ title }}</button></form>
+{% if demo %}<div class="mx-auto mb-10 max-w-md space-y-3 text-center"><p class="opacity-60">Or explore with a demo account</p>
+<form method="post" action="{% url 'demo' 'staff' %}">{% csrf_token %}<button class="glass lift w-full rounded-xl py-3">Try as blood bank staff</button></form>
+<form method="post" action="{% url 'demo' 'hospital' %}">{% csrf_token %}<button class="glass lift w-full rounded-xl py-3">Try as hospital</button></form>
+<form method="post" action="{% url 'demo' 'donor' %}">{% csrf_token %}<button class="glass lift w-full rounded-xl py-3">Try as donor</button></form></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "app.html" %}{% block content %}
+{% include "stock.html" %}
+{% if form %}<form method="post" class="glass rounded-3xl p-6 grid gap-4 md:grid-cols-5 items-end">{% csrf_token %}{{ form.as_p }}<button class="btn py-3 mb-4">Send request</button></form>{% endif %}
+{% for r in reqs %}<div class="glass lift rise rounded-2xl p-5 flex flex-wrap items-center gap-4">
+<p class="text-3xl font-extrabold text-rose-500">{{ r.blood_group }}</p>
+<div class="mr-auto"><p class="font-semibold">{{ r.units }} unit(s) for {{ r.patient }} {% if r.urgent %}<span class="rounded-full bg-rose-600 px-3 text-sm text-white animate-pulse">Urgent</span>{% endif %}</p>
+<p class="text-sm opacity-60">{{ r.hospital.username }}, {{ r.status }}{% for b in r.bags.all %}, BAG-{{ b.id }} ({{ b.blood_group }}){% endfor %}</p></div>
+{% if user.role == "staff" and r.status == "pending" %}<form method="post" class="flex gap-3">{% csrf_token %}<input type="hidden" name="id" value="{{ r.id }}"><button name="action" value="approve" class="btn px-4 py-2">Approve</button><button name="action" value="reject">Reject</button></form>{% endif %}</div>
+{% empty %}<p class="opacity-60">No requests yet.</p>{% endfor %}
+{% endblock %}

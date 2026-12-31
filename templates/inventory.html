@@ -1,0 +1,7 @@
+{% extends "app.html" %}{% block content %}
+<form method="post" class="glass rounded-3xl p-6 grid gap-4 md:grid-cols-4 items-end">{% csrf_token %}{{ form.as_p }}<button name="add" class="btn py-3 mb-4">Add bags</button></form>
+<div class="glass rounded-3xl p-4 overflow-x-auto"><table class="w-full text-left"><tr><th class="p-3">Bag</th><th>Group</th><th>Expires</th><th>Status</th><th></th></tr>
+{% for b in bags %}<tr class="border-t border-slate-500/20"><td class="p-3"><a class="underline" href="{% url "bag" b.id %}">BAG-{{ b.id }}</a></td><td>{{ b.blood_group }}</td><td>{{ b.expires_on|date:"d M Y" }}</td><td>{{ b.state }}</td>
+<td>{% if b.state == "testing" %}<form method="post" class="flex gap-2">{% csrf_token %}<input type="hidden" name="id" value="{{ b.id }}"><button name="action" value="pass" class="btn px-3 py-1">Pass test</button><button name="action" value="discard">Discard</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td class="p-3" colspan="5">No bags yet. Add your first one above.</td></tr>{% endfor %}</table></div>
+{% endblock %}

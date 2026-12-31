@@ -1,0 +1,9 @@
+{% extends "app.html" %}{% block content %}
+<div class="glass rise rounded-3xl p-8 flex flex-wrap gap-8 items-center"><div id="qr" class="rounded-xl bg-white p-3"></div>
+<div><h1 class="text-3xl font-extrabold">BAG-{{ b.id }}</h1><p class="text-2xl text-rose-500">{{ b.blood_group }}</p>
+<p>Collected {{ b.collected_on|date:"d M Y" }}</p><p>Expires {{ b.expires_on|date:"d M Y" }}</p><p>Status: {{ b.state }}</p>
+{% if b.request %}<p>Issued to {{ b.request.hospital.username }}</p>{% endif %}</div></div>
+{{ url|json_script:"url" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>new QRCode(document.getElementById('qr'),{text:JSON.parse(document.getElementById('url').textContent),width:180,height:180})</script>
+{% endblock %}

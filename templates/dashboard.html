@@ -1,0 +1,8 @@
+{% extends "app.html" %}{% block content %}
+<div class="rise rounded-3xl bg-gradient-to-r from-rose-600 via-fuchsia-700 to-violet-800 p-8 text-white">
+<h1 class="text-3xl font-extrabold break-all">Welcome, {{ user.username }}</h1><p class="opacity-80">{{ user.get_role_display }} dashboard</p>
+<svg viewBox="0 0 1000 120" class="w-full h-16 mt-3" aria-hidden="true"><path class="ecg" fill="none" stroke="#fff" stroke-width="3" d="M0 60H300L330 20L365 105L395 45L420 60H650L680 15L715 100L740 60H1000"/></svg></div>
+<div class="grid gap-4 sm:grid-cols-2">{% for label, value in stats %}
+<div class="glass lift rise rounded-3xl p-6"><p class="opacity-60">{{ label }}</p><p class="text-4xl font-extrabold text-rose-500">{{ value }}</p></div>{% endfor %}</div>
+{% if stock %}{% include "stock.html" %}{% endif %}
+{% endblock %}
