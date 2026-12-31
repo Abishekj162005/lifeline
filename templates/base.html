@@ -1,8 +1,9 @@
+{% load static %}
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LifeLine</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <script>if(localStorage.theme!=='light')document.documentElement.classList.add('dark')</script>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="{% static "app.css" %}">
 <style>
 body{font-family:Sora,sans-serif}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
